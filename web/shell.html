@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width">
+	<title>507 Mechanical Movements</title>
+	<style>
+		body { margin: 0; overflow: hidden; background: #fff; }
+		canvas { display: block; }
+	</style>
+</head>
+<body>
+	<canvas id="canvas" role="img" aria-label="Two spur gears that turn together"></canvas>
+	<script src="odin.js"></script>
+	<script>
+		const memory = new odin.WasmMemoryInterface();
+		memory.setIntSize(4);
+		let game;
+
+		var Module = {
+			canvas: document.getElementById("canvas"),
+
+			instantiateWasm(emscriptenImports, done) {
+				const imports = { ...odin.setupDefaultImports(memory), ...emscriptenImports };
+				WebAssembly.instantiateStreaming(fetch("index.wasm"), imports).then(({ instance }) => {
+					game = instance.exports;
+					memory.setExports(game);
+					memory.setMemory(game.memory);
+					done(instance);
+				});
+				return {};
+			},
+
+			onRuntimeInitialized() {
+				game._start();
+				const resize = () => game.web_resize(window.innerWidth, window.innerHeight);
+				window.addEventListener("resize", resize);
+				resize();
+
+				const update = () => {
+					game.web_update();
+					requestAnimationFrame(update);
+				};
+				requestAnimationFrame(update);
+			},
+		};
+	</script>
+	{{{ SCRIPT }}}
+</body>
+</html>
