@@ -10,8 +10,10 @@ See it in the browser: https://axvg.github.io/mechanicals/
 You need Odin and the Visual Studio C++ build tools. Raylib comes with Odin.
 
 ```sh
-odin run . -out:mechanicals.exe
+odin run . -out:mechanicals.exe -- 24
 ```
+
+The number is the movement number in the book.
 
 ## Controls
 
@@ -27,11 +29,13 @@ odin run . -out:mechanicals.exe
 |---|---|
 | `main.odin` | Start on the desktop |
 | `web.odin` | Start in the browser |
+| `movement.odin` | List of movements from the book |
 | `app.odin` | Window, input and screen |
 | `editor.odin` | Drag and drop, grid and toolbox |
 | `machine.odin` | Gears and how they connect |
 | `view.odin` | Machine position on the screen |
 | `gear.odin` | Gear shape and drawing |
+| `gif.odin` | Pictures for the GIFs |
 | `physics.odin` | Shafts, torque and gear contact |
 
 ## Check
@@ -47,6 +51,12 @@ This command drags a gear, saves `shot-drag.png` and `shot.png`, and closes.
 ```sh
 odin run . -out:mechanicals.exe -vet -strict-style -define:SMOKE=true
 ```
+
+## Add a movement
+
+1. Add it to `MOVEMENTS` in `movement.odin`.
+2. Make its GIF with `sh web/make-gif.sh 24`. This needs ffmpeg.
+3. Add it to the list in `web/index.html`.
 
 ## Web
 

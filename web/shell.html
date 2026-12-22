@@ -3,14 +3,16 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
-	<title>507 Mechanical Movements</title>
+	<title>Mechanicals by axvg</title>
 	<style>
 		body { margin: 0; overflow: hidden; background: #fff; }
 		canvas { position: fixed; top: 0; left: 0; touch-action: none; }
+		a { position: fixed; top: 16px; right: 16px; padding: 8px 16px; background: #111; color: #fff; font: bold 16px Futura, "Century Gothic", sans-serif; text-decoration: none; }
 	</style>
 </head>
 <body>
 	<canvas id="canvas" role="img" aria-label="Gears that you can move and connect"></canvas>
+	<a href="./">List</a>
 	<script src="odin.js"></script>
 	<script>
 		const memory = new odin.WasmMemoryInterface();
@@ -22,7 +24,7 @@
 
 			instantiateWasm(emscriptenImports, done) {
 				const imports = { ...odin.setupDefaultImports(memory), ...emscriptenImports };
-				WebAssembly.instantiateStreaming(fetch("index.wasm"), imports).then(({ instance }) => {
+				WebAssembly.instantiateStreaming(fetch("machine.wasm"), imports).then(({ instance }) => {
 					game = instance.exports;
 					memory.setExports(game);
 					memory.setMemory(game.memory);
@@ -33,6 +35,8 @@
 
 			onRuntimeInitialized() {
 				game._start();
+				const number = new URLSearchParams(location.search).get("movement");
+				game.web_open(Number(number));
 				const resize = () => game.web_resize(window.innerWidth, window.innerHeight);
 				window.addEventListener("resize", resize);
 				resize();
