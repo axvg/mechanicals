@@ -19,7 +19,7 @@ save_gif_frames :: proc() {
 
 	// The speed is constant now, so each frame is an equal part of the loop.
 	start := machine.shafts
-	loop_time := movement.loop_distance / (gear_radius(machine.gears[0].teeth) * start[0].speed)
+	loop_time := movement.loop_distance / (machine.wheels[0].radius * start[0].speed)
 	frame_count := int(movement.loop_seconds * GIF_FRAMES_PER_SECOND)
 	for frame in 0 ..< frame_count {
 		time := loop_time * f64(frame) / f64(frame_count)

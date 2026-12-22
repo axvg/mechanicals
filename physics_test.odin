@@ -30,9 +30,9 @@ motor_speed_matches_the_formula :: proc(t: ^testing.T) {
 run_two_gears :: proc(seconds: f64) -> (shafts: [2]Shaft, torque: f64) {
 	torque = 10
 	shafts = {{torque = torque, inertia = 2}, {inertia = 8}}
-	pairs := [1]Gear_Pair{{driver = 0, driven = 1, driver_radius = 1, driven_radius = 2}}
+	links := [1]Rim_Link{{driver = 0, driven = 1, driver_radius = 1, driven_radius = 2}}
 	for _ in 0 ..< int(seconds / STEP_SECONDS) {
-		step_physics(shafts[:], pairs[:])
+		step_physics(shafts[:], links[:])
 	}
 	return
 }

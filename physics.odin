@@ -12,7 +12,9 @@ Shaft :: struct {
 	inertia: f64,
 }
 
-Gear_Pair :: struct {
+// Two gears that touch, or two pulleys with a belt that does not slip.
+// Gears turn in opposite directions. For a belt, driven_radius is negative.
+Rim_Link :: struct {
 	driver:        int,
 	driven:        int,
 	driver_radius: f64,
@@ -20,13 +22,13 @@ Gear_Pair :: struct {
 	start_offset:  f64,
 }
 
-step_physics :: proc(shafts: []Shaft, pairs: []Gear_Pair) {
+step_physics :: proc(shafts: []Shaft, links: []Rim_Link) {
 	for &shaft in shafts {
 		apply_torque_and_drag(&shaft)
 	}
 	for _ in 0 ..< SOLVER_PASSES {
-		for pair in pairs {
-			keep_teeth_together(&shafts[pair.driver], &shafts[pair.driven], pair)
+		for link in links {
+			keep_rims_together(&shafts[link.driver], &shafts[link.driven], link)
 		}
 	}
 	for &shaft in shafts {
@@ -40,21 +42,21 @@ apply_torque_and_drag :: proc(shaft: ^Shaft) {
 	shaft.speed /= 1 + DRAG * STEP_SECONDS
 }
 
-// The gears push each other with one equal force where the teeth touch.
+// The wheels push each other with one equal force at the rims.
 // The force makes both rims move at the same speed.
-keep_teeth_together :: proc(driver, driven: ^Shaft, pair: Gear_Pair) {
-	rim_speed_error := pair.driver_radius * driver.speed + pair.driven_radius * driven.speed
-	rim_position_error := rim_offset(driver^, driven^, pair) - pair.start_offset
+keep_rims_together :: proc(driver, driven: ^Shaft, link: Rim_Link) {
+	rim_speed_error := link.driver_radius * driver.speed + link.driven_radius * driven.speed
+	rim_position_error := rim_offset(driver^, driven^, link) - link.start_offset
 	error := rim_speed_error + DRIFT_CORRECTION * rim_position_error / STEP_SECONDS
 
-	driver_response := pair.driver_radius / driver.inertia
-	driven_response := pair.driven_radius / driven.inertia
-	push := -error / (pair.driver_radius * driver_response + pair.driven_radius * driven_response)
+	driver_response := link.driver_radius / driver.inertia
+	driven_response := link.driven_radius / driven.inertia
+	push := -error / (link.driver_radius * driver_response + link.driven_radius * driven_response)
 
 	driver.speed += push * driver_response
 	driven.speed += push * driven_response
 }
 
-rim_offset :: proc(driver, driven: Shaft, pair: Gear_Pair) -> f64 {
-	return pair.driver_radius * driver.angle + pair.driven_radius * driven.angle
+rim_offset :: proc(driver, driven: Shaft, link: Rim_Link) -> f64 {
+	return link.driver_radius * driver.angle + link.driven_radius * driven.angle
 }

@@ -17,10 +17,10 @@ The number is the movement number in the book.
 
 ## Controls
 
-- Drag a gear from the toolbox to add it.
-- Drag a gear to move it. It snaps to the grid or to a gear near it.
-- Drop a gear on the toolbox to remove it.
-- Click a gear to add or remove its motor. Red gears have a motor.
+- Drag a wheel from the toolbox to add it. A new pulley gets a belt to the nearest pulley.
+- Drag a wheel to move it. It snaps to the grid. A gear also snaps to a gear near it.
+- Drop a wheel on the toolbox to remove it.
+- Click a wheel to add or remove its motor. Red wheels have a motor.
 - Press space to stop or start all motors.
 
 ## Files
@@ -32,21 +32,23 @@ The number is the movement number in the book.
 | `movement.odin` | List of movements from the book |
 | `app.odin` | Window, input and screen |
 | `editor.odin` | Drag and drop, grid and toolbox |
-| `machine.odin` | Gears and how they connect |
+| `machine.odin` | Wheels and how they connect |
 | `view.odin` | Machine position on the screen |
-| `gear.odin` | Gear shape and drawing |
+| `wheel.odin` | Drawing of gears and pulleys |
+| `gear.odin` | Shape of the teeth |
+| `belt.odin` | Belt path and drawing |
 | `gif.odin` | Pictures for the GIFs |
-| `physics.odin` | Shafts, torque and gear contact |
+| `physics.odin` | Shafts, torque and links between wheels |
 
 ## Check
 
-This command tests the physics and the editor.
+This command tests the physics, the belt and the editor.
 
 ```sh
 odin test . -out:test.exe -vet -strict-style
 ```
 
-This command drags a gear, saves `shot-drag.png` and `shot.png`, and closes.
+This command drags a wheel, saves `shot-drag.png` and `shot.png`, and closes.
 
 ```sh
 odin run . -out:mechanicals.exe -vet -strict-style -define:SMOKE=true

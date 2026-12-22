@@ -27,11 +27,11 @@ main :: proc() {
 	}
 }
 
-// Moves a gear with a fake pointer and saves the screen before and after the drop.
+// Moves a wheel with a fake pointer and saves the screen before and after the drop.
 take_screenshot :: proc() {
 	view := make_view(f64(rl.GetScreenWidth()), f64(rl.GetScreenHeight()))
 	start := toolbox_slot(view, 0)
-	end := to_screen(view, {12, -24})
+	end := to_screen(view, {36, 0})
 
 	run_physics(1)
 	update_editor(&editor, &machine, view, {position = start, pressed = true})
