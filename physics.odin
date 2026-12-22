@@ -3,6 +3,7 @@ package main
 STEP_SECONDS :: 1.0 / 120.0
 DRAG :: 0.5
 DRIFT_CORRECTION :: 0.2
+SOLVER_PASSES :: 10
 
 Shaft :: struct {
 	angle:   f64,
@@ -16,14 +17,17 @@ Gear_Pair :: struct {
 	driven:        int,
 	driver_radius: f64,
 	driven_radius: f64,
+	start_offset:  f64,
 }
 
 step_physics :: proc(shafts: []Shaft, pairs: []Gear_Pair) {
 	for &shaft in shafts {
 		apply_torque_and_drag(&shaft)
 	}
-	for pair in pairs {
-		keep_teeth_together(&shafts[pair.driver], &shafts[pair.driven], pair)
+	for _ in 0 ..< SOLVER_PASSES {
+		for pair in pairs {
+			keep_teeth_together(&shafts[pair.driver], &shafts[pair.driven], pair)
+		}
 	}
 	for &shaft in shafts {
 		shaft.angle += shaft.speed * STEP_SECONDS
@@ -40,7 +44,7 @@ apply_torque_and_drag :: proc(shaft: ^Shaft) {
 // The force makes both rims move at the same speed.
 keep_teeth_together :: proc(driver, driven: ^Shaft, pair: Gear_Pair) {
 	rim_speed_error := pair.driver_radius * driver.speed + pair.driven_radius * driven.speed
-	rim_position_error := pair.driver_radius * driver.angle + pair.driven_radius * driven.angle
+	rim_position_error := rim_offset(driver^, driven^, pair) - pair.start_offset
 	error := rim_speed_error + DRIFT_CORRECTION * rim_position_error / STEP_SECONDS
 
 	driver_response := pair.driver_radius / driver.inertia
@@ -49,4 +53,8 @@ keep_teeth_together :: proc(driver, driven: ^Shaft, pair: Gear_Pair) {
 
 	driver.speed += push * driver_response
 	driven.speed += push * driven_response
+}
+
+rim_offset :: proc(driver, driven: Shaft, pair: Gear_Pair) -> f64 {
+	return pair.driver_radius * driver.angle + pair.driven_radius * driven.angle
 }

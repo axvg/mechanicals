@@ -4,4 +4,4 @@
 *.exe
 *.pdb
 /build/
-/shot.png
+/shot*.png

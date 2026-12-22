@@ -6,11 +6,11 @@
 	<title>507 Mechanical Movements</title>
 	<style>
 		body { margin: 0; overflow: hidden; background: #fff; }
-		canvas { display: block; }
+		canvas { display: block; touch-action: none; }
 	</style>
 </head>
 <body>
-	<canvas id="canvas" role="img" aria-label="Two spur gears that turn together"></canvas>
+	<canvas id="canvas" role="img" aria-label="Gears that you can move and connect"></canvas>
 	<script src="odin.js"></script>
 	<script>
 		const memory = new odin.WasmMemoryInterface();

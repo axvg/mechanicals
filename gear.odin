@@ -8,7 +8,7 @@ POINTS_PER_SIDE :: 8
 POINTS_PER_TOOTH :: 2 * POINTS_PER_SIDE
 SPOKES :: 4
 
-Gear :: struct {
+Gear_Drawing :: struct {
 	center: rl.Vector2,
 	teeth:  int,
 	angle:  f64,
@@ -21,13 +21,13 @@ gear_radius :: proc(teeth: int) -> f64 {
 	return f64(teeth) / 2
 }
 
-draw_gear :: proc(gear: Gear) {
+draw_gear :: proc(gear: Gear_Drawing) {
 	line_width := f32(0.22 * gear.scale)
 	draw_teeth(gear, line_width)
 	draw_wheel(gear, line_width)
 }
 
-draw_teeth :: proc(gear: Gear, line_width: f32) {
+draw_teeth :: proc(gear: Gear_Drawing, line_width: f32) {
 	point_count := gear.teeth * POINTS_PER_TOOTH
 	for i in 0 ..< point_count {
 		rl.DrawTriangle(gear.center, outline_point(gear, i + 1), outline_point(gear, i), gear.color)
@@ -39,7 +39,7 @@ draw_teeth :: proc(gear: Gear, line_width: f32) {
 	}
 }
 
-draw_wheel :: proc(gear: Gear, line_width: f32) {
+draw_wheel :: proc(gear: Gear_Drawing, line_width: f32) {
 	radius := f32(gear_radius(gear.teeth) * gear.scale)
 	rim := radius * 0.7
 	hub := radius * 0.25
@@ -58,7 +58,7 @@ draw_wheel :: proc(gear: Gear, line_width: f32) {
 }
 
 // Each tooth goes up one side and down the other side.
-outline_point :: proc(gear: Gear, index: int) -> rl.Vector2 {
+outline_point :: proc(gear: Gear_Drawing, index: int) -> rl.Vector2 {
 	tooth := index / POINTS_PER_TOOTH
 	point := index % POINTS_PER_TOOTH
 	going_up := point < POINTS_PER_SIDE
