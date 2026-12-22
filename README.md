@@ -13,7 +13,13 @@ You need Odin and the Visual Studio C++ build tools. Raylib comes with Odin.
 odin run . -out:mechanicals.exe
 ```
 
-Press space or click to stop or start the motor.
+## Controls
+
+- Drag a gear from the toolbox to add it.
+- Drag a gear to move it. It snaps to the grid or to a gear near it.
+- Drop a gear on the toolbox to remove it.
+- Click a gear to add or remove its motor. Red gears have a motor.
+- Press space to stop or start all motors.
 
 ## Files
 
@@ -21,19 +27,22 @@ Press space or click to stop or start the motor.
 |---|---|
 | `main.odin` | Start on the desktop |
 | `web.odin` | Start in the browser |
-| `app.odin` | Window, motor and screen |
+| `app.odin` | Window, input and screen |
+| `editor.odin` | Drag and drop, grid and toolbox |
+| `machine.odin` | Gears and how they connect |
+| `view.odin` | Machine position on the screen |
 | `gear.odin` | Gear shape and drawing |
 | `physics.odin` | Shafts, torque and gear contact |
 
 ## Check
 
-This command tests the physics.
+This command tests the physics and the editor.
 
 ```sh
 odin test . -out:test.exe -vet -strict-style
 ```
 
-This command opens the window, saves `shot.png` and closes.
+This command drags a gear, saves `shot-drag.png` and `shot.png`, and closes.
 
 ```sh
 odin run . -out:mechanicals.exe -vet -strict-style -define:SMOKE=true
