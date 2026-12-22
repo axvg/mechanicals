@@ -5,7 +5,13 @@ import "base:runtime"
 import rl "vendor:raylib"
 
 main :: proc() {
-	start_app()
+	start_app(0)
+}
+
+@(export)
+web_open :: proc "c" (number: i32) {
+	context = runtime.default_context()
+	open_movement(int(number))
 }
 
 @(export)

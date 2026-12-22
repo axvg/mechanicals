@@ -1,16 +1,25 @@
 #+build !js
 package main
 
+import "core:os"
+import "core:strconv"
 import rl "vendor:raylib"
 
 SMOKE :: #config(SMOKE, false)
+GIF :: #config(GIF, false)
 
 main :: proc() {
-	start_app()
+	number := 0
+	if len(os.args) > 1 {
+		number, _ = strconv.parse_int(os.args[1])
+	}
+	start_app(number)
 	defer rl.CloseWindow()
 
 	when SMOKE {
 		take_screenshot()
+	} else when GIF {
+		save_gif_frames()
 	} else {
 		for !rl.WindowShouldClose() {
 			update_app()

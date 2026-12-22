@@ -10,26 +10,26 @@ MOTOR_COLOR :: rl.Color{224, 60, 49, 255}
 GEAR_COLOR :: rl.Color{31, 95, 191, 255}
 BLOCKED_COLOR :: rl.Color{190, 190, 190, 255}
 
+movement: Movement
 machine: Machine
 editor: Editor
 motors_on: bool
 unused_time: f64
 last_pointer: Point
 
-start_app :: proc() {
+start_app :: proc(number: int) {
 	rl.SetConfigFlags({.VSYNC_HINT, .MSAA_4X_HINT, .WINDOW_RESIZABLE})
-	rl.InitWindow(1280, 720, "507 Mechanical Movements")
+	rl.InitWindow(1280, 720, "Mechanicals")
 
-	editor.selected = NO_GEAR
 	motors_on = true
-	add_spur_gears(&machine)
+	open_movement(number)
 }
 
-// Movement 24 in the book.
-add_spur_gears :: proc(machine: ^Machine) {
-	add_gear(machine, {position = {-15, 0}, teeth = 24, has_motor = true})
-	driven, _ := add_gear(machine, {position = {12, 0}, teeth = 30})
-	place_gear(machine, driven)
+open_movement :: proc(number: int) {
+	movement = find_movement(number)
+	editor = {selected = NO_GEAR}
+	machine = {}
+	movement.build(&machine)
 }
 
 update_app :: proc() {
@@ -102,7 +102,7 @@ draw_toolbox :: proc(view: View) {
 }
 
 draw_help :: proc() {
-	rl.DrawText("24. Spur-gears", 24, 20, 40, INK)
+	rl.DrawText(movement.title, 24, 20, 40, INK)
 	rl.DrawText("Drag a gear to move it", 24, 70, 20, INK)
 	rl.DrawText("Click a gear for a motor", 24, 94, 20, INK)
 	rl.DrawText(motors_on ? "SPACE: stop motors" : "SPACE: start motors", 24, 118, 20, INK)
